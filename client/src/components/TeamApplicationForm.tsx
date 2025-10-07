@@ -17,6 +17,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Plus, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { queryClient } from "@/lib/queryClient";
 
 const formSchema = z.object({
   name: z.string().min(1, "이름을 입력해주세요"),
@@ -72,6 +73,7 @@ export default function TeamApplicationForm() {
       });
       form.reset();
       setCustomFields([]);
+      queryClient.invalidateQueries({ queryKey: ['/api/team-applications'] });
     } catch (error) {
       console.error("팀 지원 신청 오류:", error);
       toast({
