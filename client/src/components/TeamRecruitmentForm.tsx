@@ -23,7 +23,7 @@ const formSchema = z.object({
   email: z.string().email("올바른 이메일 주소를 입력해주세요"),
   school: z.string().min(1, "학교명을 입력해주세요"),
   department: z.string().min(1, "학과를 입력해주세요"),
-  studentId: z.string().min(1, "학번을 입력해주세요"),
+  studentId: z.string().length(8, "학번은 8자리를 입력해주세요"),
   phone: z.string().min(1, "전화번호를 입력해주세요"),
   recruitmentFields: z.array(z.string()).min(1, "최소 1개 이상의 분야를 선택해주세요"),
   projectName: z.string().min(1, "프로젝트/공모전 이름을 입력해주세요"),
@@ -157,7 +157,7 @@ export default function TeamRecruitmentForm() {
                       <FormItem>
                         <FormLabel>학번</FormLabel>
                         <FormControl>
-                          <Input placeholder="2021000000" {...field} data-testid="input-student-id" />
+                          <Input placeholder="20210000" {...field} data-testid="input-student-id" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
