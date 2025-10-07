@@ -52,14 +52,34 @@ export default function TeamRecruitmentForm() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log("팀원 모집 신청:", values);
-    toast({
-      title: "신청이 접수되었습니다! ✅",
-      description: "빠른 시일 내에 매칭 결과를 안내드리겠습니다.",
-    });
-    form.reset();
-    setCustomFields([]);
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      const response = await fetch('/api/team-recruitments', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(values),
+      });
+
+      if (!response.ok) {
+        throw new Error('신청 처리 중 오류가 발생했습니다');
+      }
+
+      toast({
+        title: "신청이 접수되었습니다! ✅",
+        description: "빠른 시일 내에 매칭 결과를 안내드리겠습니다.",
+      });
+      form.reset();
+      setCustomFields([]);
+    } catch (error) {
+      console.error("팀원 모집 신청 오류:", error);
+      toast({
+        title: "신청 실패",
+        description: "신청 처리 중 오류가 발생했습니다. 다시 시도해주세요.",
+        variant: "destructive",
+      });
+    }
   };
 
   const addCustomField = () => {
